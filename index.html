@@ -147,10 +147,11 @@
                                 <span class="sev medium">Medium</span>
                             </div>
                             <div class="vuln-body">
-                                <h4 class="vuln-title">libavcodec/tdsc: heap buffer overflow in <code>tdsc_load_cursor</code></h4>
+                                <h4 class="vuln-title">Heap Buffer Overflow in TDSC Decoder (<code>tdsc_load_cursor</code>)</h4>
                                 <p class="vuln-desc"><code>tdsc_load_cursor()</code>'s <code>CUR_FMT_MONO</code> branch carried over a stride adjustment from the BGRA path, but the MONO inner loop already advances <code>dst</code> by a full <code>cursor_stride</code>; for non-32-aligned <code>cursor_w</code> the extra adjustment makes <code>dst</code> drift past the allocation each row — heap OOB write.</p>
                                 <p class="vuln-meta-row">
                                     <a class="vuln-link" href="https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/22994" target="_blank" rel="noopener">PR #22994 ↗</a>
+                                    <a class="vuln-link" href="https://access.redhat.com/security/cve/CVE-2026-18393" target="_blank" rel="noopener">Red Hat advisory ↗</a>
                                 </p>
                             </div>
                         </li>
