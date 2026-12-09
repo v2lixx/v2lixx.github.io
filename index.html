@@ -102,14 +102,15 @@
                         <li>
                             <div class="vuln-meta">
                                 <span class="cve"><a href="https://www.cve.org/CVERecord?id=CVE-2026-99822" target="_blank" rel="noopener">CVE-2026-99822</a></span>
-                                <span class="sev medium">Medium</span>
+                                <span class="sev high">High</span>
                             </div>
                             <div class="vuln-body">
                                 <h4 class="vuln-title">net/sctp: Use-After-Free during connection wait</h4>
                                 <p class="vuln-desc"><code>sctp_sendmsg_to_asoc()</code> selects a transport before <code>sctp_wait_for_connect()</code> drops the socket lock. While the send waits, a COOKIE ACK followed by an ASCONF DEL-IP can remove and free that transport; the resumed send then passes the stale pointer to DATA/I-DATA chunks, where <code>sctp_outq_select_transport()</code> dereferences it. The fix holds a transport reference across the wait and rejects a transport marked dead.</p>
                                 <p class="vuln-meta-row">
                                     <a class="vuln-link" href="https://github.com/torvalds/linux/commit/5bef8649bb9ac4b2a014bcc227202ebd2df824be" target="_blank" rel="noopener">upstream fix ↗</a>
-                                    <a class="vuln-link" href="https://access.redhat.com/security/cve/CVE-2026-99822" target="_blank" rel="noopener">Red Hat advisory ↗</a>
+                                    <a class="vuln-link" href="https://www.cve.org/CVERecord?id=CVE-2026-99822" target="_blank" rel="noopener">Kernel CNA: 7.8 High ↗</a>
+                                    <a class="vuln-link" href="https://access.redhat.com/security/cve/CVE-2026-99822" target="_blank" rel="noopener">Red Hat: 5.5 Moderate ↗</a>
                                 </p>
                             </div>
                         </li>
